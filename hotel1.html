@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etmamachoch Hotel - Tepi</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+     <link rel="stylesheet" href="style.css">
+    <script src="index.js"></script>
+</head>
+<body>
+
+    <!-- Cart Badge (Floating) -->
+    <div class="badge-cart" id="cart-badge">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">GREEN HOTEL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="kefta">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#overview">overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#booking">Book Room</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Order Food</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+    
+        <div class="container">
+            <marquee behavior="" direction="" width="600">
+            <h1 style="color: #fd4e03; font-size: 30px; font-weight: bold;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 40px;
+           ">Welcome to Etmamachoch Hotel</h1>
+             </marquee>
+            <p class="lead">Your gateway to comfort and adventure in the heart of Southwest Ethiopia.</p>
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i> In front of Tepi Airport, Tepi Town
+            </div>
+            <div class="mt-4">
+               <a href="#booking" class="btn book-room-btn btn-lg px-5 shadow-lg">
+    <i class="fas fa-bed me-2"></i> Book Room Now
+</a>
+              <a href="menu.html" class="btn food-order-btn btn-lg px-5" id="order">
+    <i class="fas fa-utensils me-2"></i> Order Food
+</a>
+            <a href="delivery-food.html" class="btn delivery-btn btn-lg px-5 shadow-lg">
+    <i class="fas fa-bicycle me-2"></i> Food Delivery
+</a>
+     </section>
+    <!-- Room Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Your Room</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="booking-form">
+                        <form id="bookingForm">
+                            <div class="row">
+                                <!-- Room Type Selection -->
+                                <div class="col-12 mb-4">
+                                    <label class="form-label fw-bold">Select Room Type</label>
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <div class="card room-type-card" data-type="Standard" data-price="1200">
+                                                <img src="https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg" class="card-img-top" alt="Standard">
+                                                <div class="card-body text-center">
+                                                    <h6>Standard Room</h6>
+                                                    <p class="price-display mb-0">ETB 1,200</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card room-type-card" data-type="Deluxe" data-price="2100">
+                                                <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" class="card-img-top" alt="Deluxe">
+                                                <div class="card-body text-center">
+                                                    <h6>Deluxe Room</h6>
+                                                    <p class="price-display mb-0">ETB 2,100</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card room-type-card" data-type="Suite" data-price="3800">
+                                                <img src="https://images.pexels.com/photos/1743227/pexels-photo-1743227.jpeg" class="card-img-top" alt="Suite" >
+                                                <div class="card-body text-center">
+                                                    <h6>Suite</h6>
+                                                    <p class="price-display mb-0">ETB 3,800</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- ULTRA LUXURY ROOM SLIDESHOW – 2025 EDITION -->
+<div class="col-12 mb-5">
+    <h2 class="text-center mb-5 display-4 fw-bold text-dark">
+        <i class="fas fa-crown text-warning"></i> Select Your Dream Room
+    </h2>
+
+    <!-- Full Luxury Carousel -->
+    <div id="luxuryRoomSlider" class="carousel slide carousel-dark shadow-2xl rounded-4 overflow-hidden" 
+         data-bs-ride="carousel" data-bs-interval="6000">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="4"></button>
+            <button type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide-to="5"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- 1. Deluxe King -->
+            <div class="carousel-item active" data-type="Deluxe King" data-price="2800">
+                <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg" class="d-block w-100" alt="Deluxe King" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption d-flex flex-column justify-content-center h-100 text-start ps-5" style="background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, transparent 100%);">
+                    <h1 class="display-3 fw-bold text-warning">Deluxe King</h1>
+                    <p class="fs-1 text-success fw-bold">ETB 2,800 <small class="text-light fs-3">/ night</small></p>
+                    <p class="lead text-white">Panoramic jungle views • Rain shower • 55" Smart TV</p>
+                    <span class="badge bg-success fs-5">MOST POPULAR</span>
+                </div>
+            </div>
+
+            <!-- 2. Junior Suite -->
+            <div class="carousel-item" data-type="Junior Suite" data-price="520,800">
+                <img src="https://images.pexels.com/photos/2506993/pexels-photo-2506993.jpeg" class="d-block w-100" alt="Junior Suite" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption text-start ps-5" style="background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, transparent 100%);">
+                    <h1 class="display-3 fw-bold text-gold">Junior Suite</h1>
+                    <p class="fs-1 text-success fw-bold">ETB 4,800 / night</p>
+                    <p class="lead text-white">Private balcony • Jacuzzi bathtub • Living area</p>
+                </div>
+            </div>
+
+            <!-- 3. Executive Suite -->
+            <div class="carousel-item" data-type="Executive Suite" data-price="7200">
+                <img src="https://images.pexels.com/photos/5843995/pexels-photo-5843995.jpeg" class="d-block w-100" alt="Executive Suite" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption text-start ps-5" style="background: linear-gradient(90deg, rgba(11,11,11,0.9) 0%, transparent 100%);">
+                    <h1 class="display-3 fw-bold text-warning">Executive Suite</h1>
+                    <p class="fs-1 text-success fw-bold">ETB 7,200 / night</p>
+                    <p class="lead text-white">180° forest view • Private office • Butler service</p>
+                </div>
+            </div>
+
+            <!-- 4. Presidential Suite -->
+            <div class="carousel-item" data-type="Presidential Suite" data-price="9800">
+                <img src="https://images.pexels.com/photos/16175874/pexels-photo-16175874/free-photo-of-luxurious-bedroom-interior-with-king-size-bed.jpeg" class="d-block w-100" alt="Presidential" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption text-start ps-5" style="background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, transparent 100%);">
+                    <h1 class="display-3 fw-bold text-gold" style="text-shadow: 0 0 30px gold;">Presidential Suite</h1>
+                    <p class="fs-1 text-success fw-bold">ETB 9,800 / night</p>
+                    <p class="lead text-warning">200 m² • Private terrace • 24/7 concierge</p>
+                    <span class="badge bg-warning text-dark fs-5">LIMITED AVAILABILITY</span>
+                </div>
+            </div>
+
+            <!-- 5. Royal Penthouse -->
+            <div class="carousel-item" data-type="Royal Penthouse" data-price="18800">
+                <img src="https://images.pexels.com/photos/6981169/pexels-photo-6981169.jpeg" class="d-block w-100" alt="Royal Penthouse" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption text-start ps-5" style="background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, transparent 100%);">
+                    <h1 class="display-2 fw-bold text-warning" style="letter-spacing: 3px; text-shadow: 0 0 40px gold;">
+                        ROYAL PENTHOUSE
+                    </h1>
+                    <p class="display-5 text-success fw-bold">ETB 18,800 / night</p>
+                    <p class="lead text-gold">Private infinity pool • Helipad • 360° Tepi views</p>
+                    <span class="badge bg-danger fs-5">ONLY 1 AVAILABLE</span>
+                </div>
+            </div>
+
+            <!-- 6. Emperor Villa (THE ULTIMATE) -->
+            <div class="carousel-item" data-type="Emperor Villa" data-price="38800">
+                <img src="https://images.pexels.com/photos/7534463/pexels-photo-7534463.jpeg" class="d-block w-100" alt="Emperor Villa" style="height: 580px; object-fit: cover;">
+                <div class="carousel-caption text-start ps-5" style="background: linear-gradient(90deg, rgba(0,0,0,0.97) 0%, transparent 100%);">
+                    <h1 class="display-1 fw-bold text-gold" style="text-shadow: 0 0 50px gold; letter-spacing: 5px;">
+                        EMPEROR VILLA
+                    </h1>
+                    <p class="display-4 text-success fw-bold">ETB 38,800 / night</p>
+                    <p class="fs-3 text-warning">Entire top floor • Private chef • Rolls-Royce airport transfer</p>
+                    <span class="badge bg-black text-gold fs-5 border border-gold">THE MOST EXCLUSIVE IN ETHIOPIA</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#luxuryRoomSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Selected Room Display -->
+    <div class="mt-4 p-5 bg-dark text-white rounded-4 text-center shadow-lg">
+        <p class="mb-3 text-warning fs-4">Your Selected Room</p>
+        <h2 id="selectedRoomDisplay" class="display-5 fw-bold text-gold">Tap any room to select</h2>
+        <p class="display-4 text-success fw-bold mt-3" id="selectedPriceDisplay">ETB 0 / night</p>
+        <small class="text-light">Auto-sliding every 6 seconds • Click any image to book</small>
+    </div>
+</div>
+
+                                <!-- Guest Info -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="guests" class="form-label">Number of Guests</label>
+                                    <select class="form-select" id="guests" required>
+                                        <option value="">Select</option>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                    </select>
+                                </div>
+
+                                <!-- Dates -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkIn" class="form-label">Check-in Date</label>
+                                    <input type="date" class="form-control" id="checkIn" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkOut" class="form-label">Check-out Date</label>
+                                    <input type="date" class="form-control" id="checkOut" required>
+                                </div>
+
+                                <!-- Special Requests -->
+                                <div class="col-12 mb-3">
+                                    <label for="requests" class="form-label">Special Requests (Optional)</label>
+                                    <textarea class="form-control" id="requests" rows="3" placeholder="e.g., Extra bed, airport pickup, dietary needs..."></textarea>
+                                </div>
+
+                                <!-- Total & Submit -->
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div>
+                                            <strong>Total Amount:</strong>
+                                            <span id="totalAmount" class="price-display">ETB 0</span>
+                                            <small class="text-muted d-block">Per night × <span id="nights">0</span> nights</small>
+                                        </div>
+                                        <button type="button" id="proceedToPayment" class="btn btn-success btn-lg" disabled>Proceed to Payment</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="bookingMessage" class="mt-3"></div>
+
+                        <!-- Payment Section (Hidden Initially) -->
+                        <div id="paymentSection" class="payment-section" style="display: none;">
+                            <h5><i class="fas fa-credit-card text-primary"></i> Secure Payment</h5>
+                            <p class="text-muted">Choose your payment method. All transactions are secure.</p>
+                            <div class="payment-methods">
+                                <div class="payment-method selected" data-method="card">
+                                    <i class="fas fa-credit-card fa-2x mb-2"></i>
+                                    <div>Credit/Debit Card</div>
+                                </div>
+                                <div class="payment-method" data-method="telebirr">
+                                    <i class="fas fa-mobile-alt fa-2x mb-2"></i>
+                                    <div>TeleBirr</div>
+                                </div>
+                                <div class="payment-method" data-method="paypal">
+                                    <i class="fab fa-paypal fa-2x mb-2"></i>
+                                    <div>PayPal</div>
+                                </div>
+                            </div>
+                            <div id="cardPayment" class="card-element">
+                                <div id="card-element">
+                                    <!-- Stripe Elements will create form elements here -->
+                                </div>
+                                <div id="card-errors" role="alert"></div>
+                                <button id="submitPayment" class="btn btn-primary mt-3">Pay Now</button>
+                            </div>
+                            <div id="telebirrPayment" style="display: none;">
+                                <p>Redirecting to TeleBirr...</p>
+                                <button id="telebirrBtn" class="btn btn-success">Pay with TeleBirr</button>
+                            </div>
+                            <div id="paypalPayment" style="display: none;">
+                                <p>Redirecting to CBE...</p>
+                                <button id="paypalBtn" class="btn btn-warning">CBE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Order Food Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Order Food</h2>
+            <p class="text-center mb-5">Enjoy our chef's special dishes delivered to your room or table.</p>
+            <div class="row">
+                <!-- 20 Food Items -->
+                <div  class="col-md-4 col-lg-3 mb-4" style=" transform: scale(1.1);">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/1639556/pexels-photo-1639556.jpeg" class="card-img-top" alt="Grilled Salmon">
+                        <div class="card-body">
+                            <h6 class="card-title">Grilled Salmon</h6>
+                            <p class="card-text small">Fresh salmon with herbs & lemon.</p>
+                            <p class="currency">ETB 1,250</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Grilled Salmon" data-price="1250">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg" class="card-img-top" alt="Pasta Carbonara">
+                        <div class="card-body">
+                            <h6 class="card-title">Pasta Carbonara</h6>
+                            <p class="card-text small">Creamy bacon & parmesan pasta.</p>
+                            <p class="currency">ETB 950</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Pasta Carbonara" data-price="950">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg" class="card-img-top" alt="Chocolate Lava Cake">
+                        <div class="card-body">
+                            <h6 class="card-title">Chocolate Lava Cake</h6>
+                            <p class="card-text small">Molten center with ice cream.</p>
+                            <p class="currency">ETB 480</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Chocolate Lava Cake" data-price="480">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg" class="card-img-top" alt="Burger">
+                        <div class="card-body">
+                            <h6 class="card-title">Classic Burger</h6>
+                            <p class="card-text small">Juicy beef, cheese, fries.</p>
+                            <p class="currency">ETB 780</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Classic Burger" data-price="780">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg" class="card-img-top" alt="Pizza">
+                        <div class="card-body">
+                            <h6 class="card-title">Margherita Pizza</h6>
+                            <p class="card-text small">Fresh mozzarella & basil.</p>
+                            <p class="currency">ETB 1,050</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Margherita Pizza" data-price="1050">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg" class="card-img-top" alt="Sushi">
+                        <div class="card-body">
+                            <h6 class="card-title">Sushi Platter</h6>
+                            <p class="card-text small">Assorted fresh sushi rolls.</p>
+                            <p class="currency">ETB 1,800</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Sushi Platter" data-price="1800">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2641886/pexels-photo-2641886.jpeg" class="card-img-top" alt="Tacos">
+                        <div class="card-body">
+                            <h6 class="card-title">Beef Tacos</h6>
+                            <p class="card-text small">Spicy beef, salsa, guacamole.</p>
+                            <p class="currency">ETB 720</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Beef Tacos" data-price="720">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg" class="card-img-top" alt="Pancakes">
+                        <div class="card-body">
+                            <h6 class="card-title">Fluffy Pancakes</h6>
+                            <p class="card-text small">With maple syrup & berries.</p>
+                            <p class="currency">ETB 520</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Fluffy Pancakes" data-price="520">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2313686/pexels-photo-2313686.jpeg" class="card-img-top" alt="Caesar Salad">
+                        <div class="card-body">
+                            <h6 class="card-title">Caesar Salad</h6>
+                            <p class="card-text small">Crisp romaine, croutons, dressing.</p>
+                            <p class="currency">ETB 480</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Caesar Salad" data-price="480">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg" class="card-img-top" alt="Steak">
+                        <div class="card-body">
+                            <h6 class="card-title">Grilled Steak</h6>
+                            <p class="card-text small">Medium rare with mashed potatoes.</p>
+                            <p class="currency">ETB 2,100</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Grilled Steak" data-price="2100">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2282532/pexels-photo-2282532.jpeg" class="card-img-top" alt="Ramen">
+                        <div class="card-body">
+                            <h6 class="card-title">Spicy Ramen</h6>
+                            <p class="card-text small">Rich broth, noodles, egg.</p>
+                            <p class="currency">ETB 680</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Spicy Ramen" data-price="680">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg" class="card-img-top" alt="Tiramisu">
+                        <div class="card-body">
+                            <h6 class="card-title">Tiramisu</h6>
+                            <p class="card-text small">Coffee-soaked ladyfingers.</p>
+                            <p class="currency">ETB 520</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Tiramisu" data-price="520">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg" class="card-img-top" alt="Fried Chicken">
+                        <div class="card-body">
+                            <h6 class="card-title">Fried Chicken</h6>
+                            <p class="card-text small">Crispy with coleslaw.</p>
+                            <p class="currency">ETB 890</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Fried Chicken" data-price="890">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg" class="card-img-top" alt="Avocado Toast">
+                        <div class="card-body">
+                            <h6 class="card-title">Avocado Toast</h6>
+                            <p class="card-text small">With poached egg.</p>
+                            <p class="currency">ETB 420</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Avocado Toast" data-price="420">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2280545/pexels-photo-2280545.jpeg" class="card-img-top" alt="Pad Thai">
+                        <div class="card-body">
+                            <h6 class="card-title">Pad Thai</h6>
+                            <p class="card-text small">Stir-fried noodles & shrimp.</p>
+                            <p class="currency">ETB 850</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Pad Thai" data-price="850">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg" class="card-img-top" alt="Fish & Chips">
+                        <div class="card-body">
+                            <h6 class="card-title">Fish & Chips</h6>
+                            <p class="card-text small">Crispy cod with tartar sauce.</p>
+                            <p class="currency">ETB 980</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Fish & Chips" data-price="980">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/2641883/pexels-photo-2641883.jpeg" class="card-img-top" alt="Falafel Wrap">
+                        <div class="card-body">
+                            <h6 class="card-title">Falafel Wrap</h6>
+                            <p class="card-text small">With hummus & veggies.</p>
+                            <p class="currency">ETB 580</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Falafel Wrap" data-price="580">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- drinks -->
+                 <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" class="card-img-top" alt="Cappuccino">
+                        <div class="card-body">
+                            <h6 class="card-title">Cappuccino</h6>
+                            <p class="card-text small">With hummus & veggies.</p>
+                            <p class="currency">ETB  60</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Cappuccino" data-price="60">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/302897/pexels-photo-302897.jpeg" class="card-img-top" alt="Creamy milk foam">
+                        <div class="card-body">
+                            <h6 class="card-title">Creamy milk foam</h6>
+                            <p class="card-text small">With hummus & veggies.</p>
+                            <p class="currency">ETB 50</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Creamy milk foam" data-price="50">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/374885/pexels-photo-374885.jpeg" class="card-img-top" alt="Americano">
+                        <div class="card-body">
+                            <h6 class="card-title">Americano</h6>
+                            <p class="card-text small">With hummus & veggies.</p>
+                            <p class="currency">ETB 580</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Americano" data-price="580">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg" class="card-img-top" alt="Fresh Juice">
+                        <div class="card-body">
+                            <h6 class="card-title">Fresh Juice</h6>
+                            <p class="card-text small">With hummus & veggies.</p>
+                            <p class="currency">ETB 580</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Fresh Juice" data-price="580">Add</button>
+                        </div>
+                    </div>
+                </div>
+                 <!-- drinks -->
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg" class="card-img-top" alt="Cheesecake">
+                        <div class="card-body">
+                            <h6 class="card-title">New York Cheesecake</h6>
+                            <p class="card-text small">With berry compote.</p>
+                            <p class="currency">ETB 620</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="New York Cheesecake" data-price="620">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg" class="card-img-top" alt="Smoothie Bowl">
+                        <div class="card-body">
+                            <h6 class="card-title">Acai Smoothie Bowl</h6>
+                            <p class="card-text small">With granola & fruits.</p>
+                            <p class="currency">ETB 540</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Acai Smoothie Bowl" data-price="540">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card menu-card">
+                        <img src="https://images.pexels.com/photos/439302/pexels-photo-439302.jpeg" class="card-img-top" alt="Coffee">
+                        <div class="card-body">
+                            <h6 class="card-title">Ethiopian Coffee</h6>
+                            <p class="card-text small">Traditional buna ceremony.</p>
+                            <p class="currency">ETB 180</p>
+                            <button class="btn btn-success btn-sm add-to-cart" data-name="Ethiopian Coffee" data-price="180">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="mt-5 p-4 bg-white rounded shadow">
+                <h4>Your Order <span id="cart-count-header" class="badge bg-secondary">0</span></h4>
+                <ul id="cart-items" class="list-group mb-3"></ul>
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong>Total: <span id="cart-total" class="currency">ETB 0</span></strong>
+                    <button id="checkout-btn" class="btn btn-primary" disabled>Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="text-center mb-4">About Us</h2>
+            <p class="text-center">
+                <strong>Etmamachoch Hotel</strong> is proudly located <strong>in front of Tepi Airport, Tepi Town, Southwest Ethiopia</strong>. 
+                We offer world-class hospitality with modern amenities, exceptional service, and authentic local & international cuisine. 
+                Perfect for travelers, business guests, and explorers of the beautiful Sheka and Bench Maji zones.
+            </p>
+            <div class="text-center">
+               <div class="photo">
+                 <img src="https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Hotel Exterior" class="img-fluid rounded" style="max-height: 400px; " >
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Contact Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cemail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="cemail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    <div id="formMessage" class="mt-3"></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-light p-4 rounded mb-3">
+                        <h5><i class="fas fa-map-marker-alt text-primary"></i> Location</h5>
+                        <p class="mb-1"><strong>Etmamachoch Hotel</strong></p>
+                        <p class="mb-0">In front of Tepi Airport<br>Tepi Town, Southwest Ethiopia</p>
+                        <hr>
+                        <p><i class="fas fa-phone text-primary"></i> +251 948 841228</p>
+                        <p><i class="fas fa-envelope text-primary"></i> kefta@etmamachochhotel.com</p>
+                    </div>
+                    <!-- Google Maps Embed -->
+                    <div>
+                        <h6 class="mb-3"><i class="fas fa-map text-primary"></i> Find Us on Map</h6>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.482488775!2d35.383!3d7.117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMDcnMC4yIk4gMzXCsDIyJzQ3LjIiRQ!5e0!3m2!1sen!2sus!4v1720000000000!5m2!1sen!2sus" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0; border-radius: 8px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+ 
+<footer class="site-footer py-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <a class="d-inline-flex align-items-center mb-3 text-decoration-none" href="#">
+          <i class="fas fa-leaf fa-2x text-success me-2"></i>
+          <span class="h5 mb-0">Etmamachoch Hotel</span>
+        </a>
+        <p class="text-muted small">
+          In front of Tepi Airport, Tepi Town — world-class hospitality with local charm.
+        </p>
+        <p class="mb-1"><strong class="text-white">Phone:</strong> <a href="tel:+251948841228" class="footer-link">+251 948 841228</a></p>
+        <p><strong class="text-white">Email:</strong> <a href="mailto:kefta@etmamachochhotel.com" class="footer-link">kefta@etmamachochhotel.com</a></p>
+        <div class="mt-3">
+          <a class="social-btn" href="#" aria-label="facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="social-btn" href="#" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+          <a class="social-btn" href="#" aria-label="twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <h6 class="text-uppercase text-muted small">Quick Links</h6>
+        <ul class="list-unstyled footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+          <li><a href="#booking">Book Room</a></li>
+          <li><a href="menu.html">Order Food</a></li>
+          <li><a href="#contact">Contact</a></li>
+           <li><a href="delivery-food.html">Delivery Food</a></li>
+
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h6 class="text-uppercase text-muted small">Payments & Newsletter</h6>
+
+        <div class="mb-2">
+          <div class="small text-muted mb-1">Preferred local payments</div>
+          <div class="d-flex flex-column">
+            <div class="payment-pill mb-1"><strong>TeleBirr:</strong> 0948841228</div>
+            <div class="payment-pill"><strong>CBE:</strong> kefyibel gedefaw — 1000207193481</div>
+          </div>
+        </div>
+
+        <form id="footerNewsletter" class="d-flex mt-3" onsubmit="event.preventDefault(); document.getElementById('newsletterMsg').textContent='Subscribed — thank you!';">
+          <input class="form-control me-2" type="email" placeholder="Your email" aria-label="Email" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <div id="newsletterMsg" class="small text-success mt-2" style="display:block"></div>
+      </div>
+    </div>
+
+    <hr class="my-4 border-secondary">
+
+    <div class="d-md-flex justify-content-between align-items-center">
+      <div class="small text-muted">© 2025 Etmamachoch Hotel. All rights reserved.</div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="small text-muted">Accepted:</div>
+        <div class="d-flex gap-2 align-items-center">
+          <span class="payment-icon">TeleBirr</span>
+          <span class="payment-icon">CBE</span>
+          <span class="payment-icon">Cash</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+    <!-- Stripe JS -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <!-- PayPal JS -->
+    <script src="https://www.paypal.com/sdk/js?client-id=TEST_CLIENT_ID&currency=ETB"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    </script>
+</body>
+</html>

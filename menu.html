@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Food Ordering Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #4d576034;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.1);
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+          .text-center.mb-4 {
+            color: #d2691e;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #aaa;
+        }
+        .navbar-brand{
+            font-weight: bold;
+            color: #f54b02 !important;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px #aaa;
+        }
+        .text-center.mb-5 {
+            color: #555;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px #ccc;
+            
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Ethiopian Delights - Food and Drink Ordering</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">Cart (<span id="cart-count">0</span>)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Order Authentic Ethiopian Food and Drink</h1>
+        <p class="text-center mb-5">Browse our selection of traditional Ethiopian dishes. Prices in Ethiopian Birr (ETB).</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://as1.ftcdn.net/jpg/01/78/97/06/1000_F_178970639_gz56VxN24LCRmClciYCdime3mITUAuEh.jpg" class="card-img-top" alt="Doro Wat">
+                    <div class="card-body">
+                        <h5 class="card-title">Doro Wat</h5>
+                        <p class="card-text">Spicy chicken stew served with injera. 550 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Doro Wat" data-price="550">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/injera-be-wot-traditional-ethiopian-food-several-types-stew-meat-served-34383526.jpg" class="card-img-top" alt="Beg Wat">
+                    <div class="card-body">
+                        <h5 class="card-title">Beg Wat</h5>
+                        <p class="card-text">Lamb stew with berbere spices. 600 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Beg Wat" data-price="600">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://media.gettyimages.com/id/1929156919/photo/selection-of-ethiopian-food-on-injera-bread-key-wat-beef-stew-spiced-pumpkin-and-red-lentils.jpg?s=612x612&w=gi&k=20&c=C3RvjZQznvKjxbF-yvDSfT0A79ddAPbA1pYLSVU2ax8dPGI2eQc&s" class="card-img-top" alt="Key Wat">
+                    <div class="card-body">
+                        <h5 class="card-title">Key Wat</h5>
+                        <p class="card-text">Beef stew in spicy sauce. 580 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Key Wat" data-price="580">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/ethiopian-feast-injera-sourdough-flatbread-doro-wat-red-chicken-stew-yebeg-alicha-mild-lamb-stew-misir-wat-red-lentils-puree-35623227.jpg" class="card-img-top" alt="Alicha Wat">
+                    <div class="card-body">
+                        <h5 class="card-title">Alicha Wat</h5>
+                        <p class="card-text">Mild stew with turmeric. 500 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Alicha Wat" data-price="500">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://media.istockphoto.com/id/636369362/photo/marinated-beef-with-herbs-and-cheese-closeup.jpg?s=612x612&w=0&k=20&c=V7C3DPFF-xUd_sl9BEyVMnLXMrrWgmsWRq4ql36h64g=" class="card-img-top" alt="Kitfo">
+                    <div class="card-body">
+                        <h5 class="card-title">Kitfo</h5>
+                        <p class="card-text">Minced raw beef with spices. 650 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Kitfo" data-price="650">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://media.istockphoto.com/id/1456639120/photo/ethiopian-food-delicious-and-spicy-gored-gored-raw-beef.jpg?s=170667a&w=0&k=20&c=_4raGIC7IFN1giIb0V6cJZgW7K4355Orz63daUbKOus=" class="card-img-top" alt="Gored Gored">
+                    <div class="card-body">
+                        <h5 class="card-title">Gored Gored</h5>
+                        <p class="card-text">Cubed raw beef. 700 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Gored Gored" data-price="700">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/view-bowl-awaze-tibs-260nw-2301152543.jpg" class="card-img-top" alt="Tibs">
+                    <div class="card-body">
+                        <h5 class="card-title">Tibs</h5>
+                        <p class="card-text">Sautéed meat with onions. 550 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Tibs" data-price="550">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://img.freepik.com/premium-photo/high-angle-shot-ethiopian-delicious-derek-tibs-meat-dish_665346-26220.jpg" class="card-img-top" alt="Dereq Tibs">
+                    <div class="card-body">
+                        <h5 class="card-title">Dereq Tibs</h5>
+                        <p class="card-text">Dry sautéed meat. 580 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Dereq Tibs" data-price="580">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/view-bowl-awaze-tibs-260nw-2301152543.jpg" class="card-img-top" alt="Awaze Tibs">
+                    <div class="card-body">
+                        <h5 class="card-title">Awaze Tibs</h5>
+                        <p class="card-text">Spicy sautéed meat. 600 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Awaze Tibs" data-price="600">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/shutterstock/photos/701602240/display_1500/stock-photo-ethiopian-traditional-food-shiro-wat-in-addis-ababa-ethiopia-africa-701602240.jpg" class="card-img-top" alt="Shiro">
+                    <div class="card-body">
+                        <h5 class="card-title">Shiro</h5>
+                        <p class="card-text">Chickpea stew. 300 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Shiro" data-price="300">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/ethiopian-feast-injera-sourdough-flatbread-doro-wat-red-chicken-stew-yebeg-alicha-mild-lamb-stew-misir-wat-red-lentils-puree-35623227.jpg" class="card-img-top" alt="Misir">
+                    <div class="card-body">
+                        <h5 class="card-title">Misir</h5>
+                        <p class="card-text">Lentil stew. 280 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Misir" data-price="280">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/ethiopian-feast-injera-sourdough-flatbread-260nw-163988393.jpg" class="card-img-top" alt="Kik">
+                    <div class="card-body">
+                        <h5 class="card-title">Kik</h5>
+                        <p class="card-text">Split pea stew. 290 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Kik" data-price="290">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/bowl-gomen-ethiopian-food-closeup-view-bowl-gomen-280272324.jpg" class="card-img-top" alt="Gomen">
+                    <div class="card-body">
+                        <h5 class="card-title">Gomen</h5>
+                        <p class="card-text">Collard greens. 250 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Gomen" data-price="250">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/bowl-fossolia-ethiopian-food-view-280272360.jpg" class="card-img-top" alt="Fossolia">
+                    <div class="card-body">
+                        <h5 class="card-title">Fossolia</h5>
+                        <p class="card-text">Green beans stew. 260 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Fossolia" data-price="260">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/enkulal-atkilt-wot-ethiopian-cuisine-260nw-1670748811.jpg" class="card-img-top" alt="Atkilt">
+                    <div class="card-body">
+                        <h5 class="card-title">Atkilt</h5>
+                        <p class="card-text">Mixed vegetable stew. 280 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Atkilt" data-price="280">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/ethiopian-timatim-salata-popular-eritrea-cuisine-traditional-assorted-african-dishes-top-view-175676462.jpg" class="card-img-top" alt="Timatim Salata">
+                    <div class="card-body">
+                        <h5 class="card-title">Timatim Salata</h5>
+                        <p class="card-text">Tomato salad. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Timatim Salata" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/typical-meal-ethiopia-beyainatu-meaing-600nw-2121249833.jpg" class="card-img-top" alt="Beyaynetu">
+                    <div class="card-body">
+                        <h5 class="card-title">Beyaynetu</h5>
+                        <p class="card-text">Vegetable platter. 350 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Beyaynetu" data-price="350">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://media.istockphoto.com/id/1191707641/photo/yetsom-beyaynetu-ethiopia.jpg?s=170667a&w=0&k=20&c=1K1doUeOyWWRTBC5qDAWb1H3wWL4u7vbUM_FPSL-eow=" class="card-img-top" alt="Yetsom Beyaynetu">
+                    <div class="card-body">
+                        <h5 class="card-title">Yetsom Beyaynetu</h5>
+                        <p class="card-text">Fasting vegetable platter. 370 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Yetsom Beyaynetu" data-price="370">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/injera-firfir-typical-ethiopian-food-flatbread-fasting-traditional-lunch-teff-beats-potato-dahl-lentils-cuisine-african-plate-farm-160097632.jpg" class="card-img-top" alt="Firfir">
+                    <div class="card-body">
+                        <h5 class="card-title">Firfir</h5>
+                        <p class="card-text">Torn injera in stew. 320 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Firfir" data-price="320">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/view-ethiopian-vegetarian-combination-platter-260nw-2305509607.jpg" class="card-img-top" alt="Fitfit">
+                    <div class="card-body">
+                        <h5 class="card-title">Fitfit</h5>
+                        <p class="card-text">Soaked injera salad. 310 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Fitfit" data-price="310">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/chechebsa-berbere-kibe-breakfast-ethiopian-600nw-1020116035.jpg" class="card-img-top" alt="Chechebsa">
+                    <div class="card-body">
+                        <h5 class="card-title">Chechebsa</h5>
+                        <p class="card-text">Torn flatbread in butter. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Chechebsa" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://kidworldcitizen.org/wp-content/uploads/2011/12/121211kinche.jpg" class="card-img-top" alt="Kinche">
+                    <div class="card-body">
+                        <h5 class="card-title">Kinche</h5>
+                        <p class="card-text">Cracked wheat porridge. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Kinche" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/genfo-thick-porridge-eaten-breakfast-260nw-729117025.jpg" class="card-img-top" alt="Genfo">
+                    <div class="card-body">
+                        <h5 class="card-title">Genfo</h5>
+                        <p class="card-text">Barley porridge. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Genfo" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/injera-be-wot-traditional-ethiopian-food-several-types-stew-meat-served-34383526.jpg" class="card-img-top" alt="Bula">
+                    <div class="card-body">
+                        <h5 class="card-title">Bula</h5>
+                        <p class="card-text">False banana porridge. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Bula" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/raw-beef-ethiopian-delicacy-named-kitfo-bread-peppers-called-onions-250669002.jpg" class="card-img-top" alt="Dulet">
+                    <div class="card-body">
+                        <h5 class="card-title">Dulet</h5>
+                        <p class="card-text">Minced tripe and liver. 500 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Dulet" data-price="500">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://i.pinimg.com/736x/c8/7f/f4/c87ff49acf77764ebdf7d81be8da0fa8.jpg" class="card-img-top" alt="Kwanta Firfir">
+                    <div class="card-body">
+                        <h5 class="card-title">Kwanta Firfir</h5>
+                        <p class="card-text">Dried meat with injera. 550 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Kwanta Firfir" data-price="550">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://thumbs.dreamstime.com/b/view-plate-asa-gulash-plate-asa-gulash-ethiopian-food-280272323.jpg" class="card-img-top" alt="Asa Gulash">
+                    <div class="card-body">
+                        <h5 class="card-title">Asa Gulash</h5>
+                        <p class="card-text">Fish stew. 550 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Asa Gulash" data-price="550">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/view-bowl-awaze-tibs-260nw-2301152543.jpg" class="card-img-top" alt="Asa Tibs">
+                    <div class="card-body">
+                        <h5 class="card-title">Asa Tibs</h5>
+                        <p class="card-text">Sautéed fish. 580 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Asa Tibs" data-price="580">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/image-photo/ful-medames-fava-beans-black-260nw-1715544217.jpg" class="card-img-top" alt="Ful Medames">
+                    <div class="card-body">
+                        <h5 class="card-title">Ful Medames</h5>
+                        <p class="card-text">Fava bean stew. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Ful Medames" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.shutterstock.com/shutterstock/photos/1628348209/display_1500/stock-photo-a-piece-of-ethiopian-traditional-bread-ambasha-himbasha-with-honey-dripping-off-of-it-onto-a-1628348209.jpg" class="card-img-top" alt="Ambasha">
+                    <div class="card-body">
+                        <h5 class="card-title">Ambasha</h5>
+                        <p class="card-text">Sweet bread. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Ambasha" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-center mb-4">Drinks Menu</h2>
+        <p class="text-center mb-5">Browse our selection of traditional and refreshing drinks. Prices in Ethiopian Birr (ETB).</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://img.atlasobscura.com/hME2mbLdUuGngohYmBwjG3c4Yji_AqE7uOzWj1m3DP4/rt:fit/w:600/q:81/sm:1/scp:1/ar:1/aHR0cHM6Ly9hdGxh/cy1kZXYuczMuYW1h/em9uYXdzLmNvbS8y/MDE4LzA2LzAzLzE3/LzA3LzU0LzM4ZWQ2/YjZmLWVhNGMtNGU2/OC1iZmQ5LThhMDkx/YjljYzBiZS9UZWpf/U2h1dHRlcnN0b2Nr/X1BST01PLmpwZWc.jpg" class="card-img-top" alt="Tej">
+                    <div class="card-body">
+                        <h5 class="card-title">Tej</h5>
+                        <p class="card-text">Traditional honey wine. 300 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Tej" data-price="300">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.thereporterethiopia.com/wp-content/uploads/2025/01/TELLAS-COMEBACK.jpg" class="card-img-top" alt="Tella">
+                    <div class="card-body">
+                        <h5 class="card-title">Tella</h5>
+                        <p class="card-text">Traditional Ethiopian beer. 250 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Tella" data-price="250">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.blackfoodie.co/wp-content/uploads/2017/09/Poured-Coffee_-1-1024x687.jpg" class="card-img-top" alt="Ethiopian Coffee">
+                    <div class="card-body">
+                        <h5 class="card-title">Ethiopian Coffee</h5>
+                        <p class="card-text">Traditional Buna coffee. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Ethiopian Coffee" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.cookedbyjulie.com/wp-content/uploads/2020/05/Ethiopian-drink-one-500x375.jpg" class="card-img-top" alt="Spris">
+                    <div class="card-body">
+                        <h5 class="card-title">Spris</h5>
+                        <p class="card-text">Layered fruit juice. 280 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Spris" data-price="280">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://i.ytimg.com/vi/CNbLlgafa8Q/maxresdefault.jpg" class="card-img-top" alt="Avocado Juice">
+                    <div class="card-body">
+                        <h5 class="card-title">Avocado Juice</h5>
+                        <p class="card-text">Fresh avocado blended juice. 270 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Avocado Juice" data-price="270">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.cookedbyjulie.com/wp-content/uploads/2020/05/Ethiopian-drink-one-500x375.jpg" class="card-img-top" alt="Mango Juice">
+                    <div class="card-body">
+                        <h5 class="card-title">Mango Juice</h5>
+                        <p class="card-text">Fresh mango juice. 260 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Mango Juice" data-price="260">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/ac/7f/b0/st-george-brewery.jpg?w=1200&h=-1&s=1" class="card-img-top" alt="St. George Beer">
+                    <div class="card-body">
+                        <h5 class="card-title">St. George Beer</h5>
+                        <p class="card-text">Popular Ethiopian beer. 300 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="St. George Beer" data-price="300">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.coca-colacompany.com/content/dam/company/us/en/about-us/history/coca-cola-contour-bottles-timeline.jpg" class="card-img-top" alt="Coca-Cola">
+                    <div class="card-body">
+                        <h5 class="card-title">Coca-Cola</h5>
+                        <p class="card-text">Classic soft drink. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Coca-Cola" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.coldist.com/wp-content/uploads/2021/11/Bottled-water.jpg" class="card-img-top" alt="Bottled Water">
+                    <div class="card-body">
+                        <h5 class="card-title">Bottled Water</h5>
+                        <p class="card-text">Fresh bottled water. 200 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Bottled Water" data-price="200">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="http://thebalemoya.com/cdn/shop/articles/ethiopiantea.png?v=1709920159" class="card-img-top" alt="Tea">
+                    <div class="card-body">
+                        <h5 class="card-title">Tea</h5>
+                        <p class="card-text">Spiced Ethiopian tea. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Tea" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://cdn1.foodviva.com/static-content/food-images/juice-recipes/papaya-juice-recipe/papaya-juice-recipe.jpg" class="card-img-top" alt="Papaya Juice">
+                    <div class="card-body">
+                        <h5 class="card-title">Papaya Juice</h5>
+                        <p class="card-text">Fresh papaya juice. 250 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Papaya Juice" data-price="250">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://domesticfits.com/wp-content/uploads/2024/02/pineapple-juice-benefits-scaled.jpeg" class="card-img-top" alt="Pineapple Juice">
+                    <div class="card-body">
+                        <h5 class="card-title">Pineapple Juice</h5>
+                        <p class="card-text">Fresh pineapple juice. 260 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Pineapple Juice" data-price="260">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/AN_images/orange-juice-1296x728-feature.jpg?w=1155&h=1528" class="card-img-top" alt="Orange Juice">
+                    <div class="card-body">
+                        <h5 class="card-title">Orange Juice</h5>
+                        <p class="card-text">Fresh orange juice. 240 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Orange Juice" data-price="240">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://mojo.generalmills.com/api/public/content/S3v1myzakEC_8MtBvag4gw_webp_base.webp?v=04c76c3f&t=191ddcab8d1c415fa10fa00a14351227" class="card-img-top" alt="Lemonade">
+                    <div class="card-body">
+                        <h5 class="card-title">Lemonade</h5>
+                        <p class="card-text">Refreshing lemonade. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Lemonade" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.researchgate.net/publication/281466940/figure/fig7/AS:270305901936645@1441457357905/Borde-made-of-sorghum-https-baskettoethiopiawordpresscom.png" class="card-img-top" alt="Borde">
+                    <div class="card-body">
+                        <h5 class="card-title">Borde</h5>
+                        <p class="card-text">Traditional fermented drink. 280 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Borde" data-price="280">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://i.ytimg.com/vi/uTyTyej9s2Y/maxresdefault.jpg" class="card-img-top" alt="Atmet">
+                    <div class="card-body">
+                        <h5 class="card-title">Atmet</h5>
+                        <p class="card-text">Oat-based drink. 230 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Atmet" data-price="230">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Siwa_cup_to_use_as_logo.jpg" class="card-img-top" alt="Suwa">
+                    <div class="card-body">
+                        <h5 class="card-title">Suwa</h5>
+                        <p class="card-text">Barley beer. 290 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Suwa" data-price="290">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=397268829270372" class="card-img-top" alt="Areke">
+                    <div class="card-body">
+                        <h5 class="card-title">Areke</h5>
+                        <p class="card-text">Distilled spirit. 350 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Areke" data-price="350">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://images.squarespace-cdn.com/content/v1/59f0a6e9f09ca487886b21e2/1509010125502-XHDI3CBJ2XC3YMEIH34K/Our-golden-beer-habesha.jpg?format=2500w" class="card-img-top" alt="Habesha Beer">
+                    <div class="card-body">
+                        <h5 class="card-title">Habesha Beer</h5>
+                        <p class="card-text">Ethiopian beer. 310 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Habesha Beer" data-price="310">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://capitalethiopia.com/wp-content/uploads/2022/01/Meta-Abo-brewery-768x512.jpg" class="card-img-top" alt="Meta Beer">
+                    <div class="card-body">
+                        <h5 class="card-title">Meta Beer</h5>
+                        <p class="card-text">Ethiopian beer. 300 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Meta Beer" data-price="300">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.foodrepublic.com/img/gallery/why-pepsi-was-originally-called-brads-drink/intro-1701773938.jpg" class="card-img-top" alt="Pepsi">
+                    <div class="card-body">
+                        <h5 class="card-title">Pepsi</h5>
+                        <p class="card-text">Classic cola. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Pepsi" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://m.media-amazon.com/images/I/71D6ntf7YDL._AC_UF894,1000_QL80_.jpg" class="card-img-top" alt="Sprite">
+                    <div class="card-body">
+                        <h5 class="card-title">Sprite</h5>
+                        <p class="card-text">Lemon-lime soda. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Sprite" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://m.media-amazon.com/images/I/81bwdANDM0L._AC_UF894,1000_QL80_.jpg" class="card-img-top" alt="Fanta">
+                    <div class="card-body">
+                        <h5 class="card-title">Fanta</h5>
+                        <p class="card-text">Orange soda. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Fanta" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Mirinda_bottles.jpg/250px-Mirinda_bottles.jpg" class="card-img-top" alt="Mirinda">
+                    <div class="card-body">
+                        <h5 class="card-title">Mirinda</h5>
+                        <p class="card-text">Fruit-flavored soda. 210 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Mirinda" data-price="210">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.thereporterethiopia.com/wp-content/uploads/2022/07/AMBO-Ambo-Mineral-Water.jpg" class="card-img-top" alt="Ambo Mineral Water">
+                    <div class="card-body">
+                        <h5 class="card-title">Ambo Mineral Water</h5>
+                        <p class="card-text">Sparkling mineral water. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Ambo Mineral Water" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://newbusinessethiopia.com/wp-content/uploads/2023/06/Bottled-water-business-in-Ethiopia-2-150x98.jpg" class="card-img-top" alt="Highland Water">
+                    <div class="card-body">
+                        <h5 class="card-title">Highland Water</h5>
+                        <p class="card-text">Pure bottled water. 200 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Highland Water" data-price="200">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Macchiato_%287199366530%29.jpg" class="card-img-top" alt="Coffee Macchiato">
+                    <div class="card-body">
+                        <h5 class="card-title">Coffee Macchiato</h5>
+                        <p class="card-text">Espresso with milk foam. 250 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Coffee Macchiato" data-price="250">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="http://paxandbeneficia.com/cdn/shop/articles/espresso.webp?v=1694780744" class="card-img-top" alt="Espresso">
+                    <div class="card-body">
+                        <h5 class="card-title">Espresso</h5>
+                        <p class="card-text">Strong black coffee. 220 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Espresso" data-price="220">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://guentercoffee.com/cdn/shop/articles/anleitung-cappuccino-blogheader.jpg?v=1758119315&width=1440" class="card-img-top" alt="Cappuccino">
+                    <div class="card-body">
+                        <h5 class="card-title">Cappuccino</h5>
+                        <p class="card-text">Espresso with steamed milk. 270 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Cappuccino" data-price="270">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="https://www.botanicalinterests.com/community/blog/wp-content/uploads/2024/08/herbs-for-tea.jpg" class="card-img-top" alt="Herbal Tea">
+                    <div class="card-body">
+                        <h5 class="card-title">Herbal Tea</h5>
+                        <p class="card-text">Assorted herbal infusion. 230 Birr</p>
+                        <button class="btn btn-primary add-to-cart" data-name="Herbal Tea" data-price="230">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Your Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table" id="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price (Birr)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Cart items will be added here -->
+                        </tbody>
+                    </table>
+                    <p class="fw-bold">Total: <span id="total">0</span> Birr</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Checkout (Demo)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const item = {
+                    name: button.dataset.name,
+                    price: parseInt(button.dataset.price)
+                };
+                cart.push(item);
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const tbody = document.querySelector('#cart-table tbody');
+            tbody.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.price}</td>
+                    <td><button class="btn btn-danger btn-sm remove-item" data-index="${index}">Remove</button></td>
+                `;
+                tbody.appendChild(row);
+                total += item.price;
+            });
+            document.getElementById('total').textContent = total;
+
+            // Add event listeners to remove buttons
+            const removeButtons = document.querySelectorAll('.remove-item');
+            removeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = parseInt(button.dataset.index);
+                    cart.splice(index, 1);
+                    updateCart();
+                });
+            });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="am">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ኢትዮፋስት | EthioFast</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Noto Sans Ethiopic", "Segoe UI", sans-serif;
+        color: white;
+        background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.88)),
+          url("https://images.pexels.com/photos/4498299/pexels-photo-4498299.jpeg")
+            center/cover fixed;
+        min-height: 100vh;
+      }
+      header {
+        text-align: center;
+        padding: 70px 20px 40px;
+        background: rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+      h1 {
+        font-size: 4em;
+        margin: 0;
+        text-shadow: 5px 5px 20px black;
+      }
+      .tagline {
+        font-size: 1.6em;
+        opacity: 0.9;
+        margin: 15px 0;
+      }
+      .lang-switch {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        right: 20px;
+        background: #ff5733;
+        padding: 14px 32px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+      .lang-switch:hover {
+        background: #e04e2b;
+      }
+      .container {
+        max-width: 1350px;
+        margin: 20px auto;
+        padding: 0 15px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      @media (max-width: 1000px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+      .menu-section,
+      .calculator-section {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 45px;
+        border-radius: 28px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      }
+      h2 {
+        text-align: center;
+        font-size: 3em;
+        margin-bottom: 40px;
+        color: #ff5733;
+      }
+      .dish {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 25px;
+        margin: 35px 0;
+        background: rgba(255, 255, 255, 0.14);
+        padding: 25px;
+        border-radius: 26px;
+        transition: 0.4s;
+      }
+      .dish:hover {
+        transform: translateY(-12px);
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .dish img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      }
+      .dish-name {
+        font-size: 1.8em;
+        font-weight: bold;
+      }
+      .dish-price {
+        color: #ff5733;
+        font-size: 2.4em;
+        font-weight: bold;
+      }
+      .calc-group {
+        margin: 35px 0;
+      }
+      .calc-gap {
+        margin-top: 60px !important;
+      }
+      label {
+        display: block;
+        margin: 20px 0 12px;
+        font-size: 1.7em;
+        font-weight: bold;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 20px;
+        border: none;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #333;
+        font-size: 1.5em;
+      }
+      button {
+        width: 100%;
+        padding: 25px;
+        margin-top: 50px;
+        background: #ff5733;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 2em;
+        cursor: pointer;
+        transition: 0.4s;
+      }
+      button:hover {
+        background: #e04e2b;
+        transform: scale(1.05);
+      }
+      .result {
+        margin-top: 45px;
+        padding: 40px;
+        background: rgba(0, 0, 0, 0.9);
+        border-radius: 24px;
+        font-size: 2.5em;
+        text-align: center;
+      }
+      footer {
+        text-align: center;
+        padding: 80px 20px;
+        background: rgba(0, 0, 0, 0.97);
+      }
+      .phone-number {
+        display: block;
+        font-size: 3em;
+        font-weight: bold;
+        color: #ff5733;
+        margin: 25px 0;
+      }
+
+      /* Floating contact buttons */
+   
+        .contact {
+                    position: fixed;
+                    bottom: 40px;
+                    right: 80px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    z-index: 1000;
+        }
+      #whatsapp {
+                margin-top: 10px;
+                background: #01ff5e;
+                padding: 15px 20px;
+                border-radius: 50px;
+                color: white;
+                font-weight: bold;
+                text-decoration: none;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+      #whatsapp:hover {
+                background: #ae0d0d;
+      }
+      #tel-contact {
+                background: #01ff5e;
+                padding: 15px 20px;
+                border-radius: 50px;
+                color: white;
+                font-weight: bold;
+                text-decoration: none;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+      #tel-contact:hover {
+                background: #531ebe;
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="lang-switch" onclick="toggleLanguage()">English</div>
+      <h1 style="color: #e04e2b">GREEN HOTEL</h1>
+      <h1>ኢትዮፋስት</h1>
+      <p class="tagline am">በብስክሌት በፍጥነት የሚደርስ ትኩስ የኢትዮጵያ ምግብ</p>
+      <p class="tagline en" style="display: none">
+        Fresh Authentic Ethiopian Food – Fast Bicycle Delivery
+      </p>
+      <!-- Floating contact buttons -->
+    <div class="contact">
+           <div class="contact-float">
+            <a id="tel-contact"
+            href="tel:0948841228">📞 ደውሉ</a  >
+            <a id="whatsapp"
+            href="https://wa.me/251948841228"
+            target="_blank"  >💬 WhatsApp</a  >
+    </div>
+    </header>
+
+    <div class="container">
+      <!-- MENU SECTION -->
+      <div class="menu-section">
+        <h2 class="am">ሙሉ ዝርዝር</h2>
+        <h2 class="en" style="display: none">Full Menu</h2>
+
+        <div class="dish">
+          <img
+            src="https://thumbs.dreamstime.com/b/injera-be-wot-traditional-ethiopian-food-several-types-stew-meat-served-34383526.jpg"
+          />
+          <div class="dish-info">
+            <div class="dish-name am">በየነት</div>
+            <div class="dish-name en" style="display: none">
+              Beyaynetu (Fasting Combo)
+            </div>
+            <div class="dish-price">350 ብር</div>
+          </div>
+        </div>
+
+        <div class="dish">
+          <img
+            src="https://media.istockphoto.com/id/636369362/photo/marinated-beef-with-herbs-and-cheese-closeup.jpg?s=612x612&w=0&k=20&c=V7C3DPFF-xUd_sl9BEyVMnLXMrrWgmsWRq4ql36h64g="
+          />
+          <div class="dish-info">
+            <div class="dish-name am">ክትፎ</div>
+            <div class="dish-name en" style="display: none">Kitfo</div>
+            <div class="dish-price">500 ብር</div>
+          </div>
+        </div>
+        <div class="dish">
+          <img
+            src="https://as1.ftcdn.net/jpg/01/78/97/06/1000_F_178970639_gz56VxN24LCRmClciYCdime3mITUAuEh.jpg" />
+          <div class="dish-info">
+            <div class="dish-name am">ዶሮ ወጥ</div>
+            <div class="dish-name en" style="display: none">Doro Wot</div>
+            <div class="dish-price">480 ብር</div>
+          </div>
+        </div>
+        <div class="dish">
+          <img
+            src="https://media.istockphoto.com/id/636369362/photo/marinated-beef-with-herbs-and-cheese-closeup.jpg?s=612x612&w=0&k=20&c=V7C3DPFF-xUd_sl9BEyVMnLXMrrWgmsWRq4ql36h64g="
+          />
+          <div class="dish-info">
+            <div class="dish-name am">ክትፎ ልዩ (ሌብሌብ)</div>
+            <div class="dish-name en" style="display: none">
+              Special Kitfo (Lebleb)
+            </div>
+            <div class="dish-price">340 ብር</div>
+          </div>
+        </div>
+      </div>
+      <!-- DELIVERY CALCULATOR – FULLY BILINGUAL -->
+      <div class="calculator-section">
+        <h2 class="am">የማድረሻ ዋጋ ማስያ</h2>
+        <h2 class="en" style="display: none">Delivery Fee Calculator</h2>
+        <div class="calc-group">
+          <label class="am">ርቀት (ኪ.ሜ.)</label>
+          <label class="en" style="display: none">Distance (km)</label>
+          <input type="number" id="distance" step="0.1" placeholder="5.2" />
+        </div>
+        <div class="calc-group calc-gap">
+          <label class="am">ክብደት (ኪ.ግ.)</label>
+          <label class="en" style="display: none">Weight (kg)</label>
+          <input type="number" id="weight" step="0.1" placeholder="2.8" />
+        </div>
+        <button onclick="calculatePrice()">ዋጋ አስላ</button>
+        <div class="result am" id="result">ርቀት እና ክብደት ያስገቡ</div>
+        <div class="result en" id="result-en" style="display: none">
+          Enter distance and weight
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="phone-number">0948 841 228</div>
+      <p class="am">© 2025 ኢትዮፋስት – በብስክሌት ፈጣን ትኩስ ማድረሻ</p>
+      <p class="en" style="display: none">
+        © 2025 EthioFast – Fast & Fresh Bicycle Delivery
+      </p>
+    </footer>
+    <script>
+      let isEnglish = false;
+      function toggleLanguage() {
+        isEnglish = !isEnglish;
+        // Toggle all .am and .en elements
+        document
+          .querySelectorAll(".am")
+          .forEach((el) => (el.style.display = isEnglish ? "none" : "block"));
+        document
+          .querySelectorAll(".en")
+          .forEach((el) => (el.style.display = isEnglish ? "block" : "none"));
+        // Change button text
+        document.querySelector(".lang-switch").textContent = isEnglish
+          ? "አማርኛ"
+          : "English";
+        // Update button text dynamically
+        const btn = document.querySelector("button");
+        btn.textContent = isEnglish ? "Calculate Price" : "ዋጋ አስላ";
+        // Update result placeholder
+        document.getElementById("result").style.display = isEnglish
+          ? "none"
+          : "block";
+        document.getElementById("result-en").style.display = isEnglish
+          ? "block"
+          : "none";
+      }
+      function calculatePrice() {
+        const d = parseFloat(document.getElementById("distance").value) || 0;
+        const w = parseFloat(document.getElementById("weight").value) || 0;
+        const r = isEnglish
+          ? document.getElementById("result-en")
+          : document.getElementById("result");
+
+        if (d <= 0 || w <= 0) {
+          r.innerHTML = isEnglish
+            ? "Please enter valid numbers!"
+            : "ትክክለኛ ቁጥር ያስገቡ!";
+          return;
+        }
+
+        let total = 80 + d * 25;
+        if (w > 1) total += (w - 1) * 15;
+        if (total < 100) total = 100;
+
+        r.innerHTML =
+          `<strong style="font-size:2.8em;color:#ff5733;">${total} ብር</strong><br>` +
+          (isEnglish ? "Delivery Fee" : "የማድረሻ ክፍያ");
+      }
+    </script>
+  </body>
+</html>

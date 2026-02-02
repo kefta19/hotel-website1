@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Navbar</title>
+  <style>
+    :root {
+      --bg: #0f172a;       /* slate-900 */
+      --fg: #e5e7eb;       /* gray-200 */
+      --muted: #94a3b8;    /* slate-400 */
+      --accent: #22c55e;   /* green-500 */
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: #0b1220; color: var(--fg); }
+
+    /* Navbar container */
+    .nav {
+      background: var(--bg);
+      border-bottom: 1px solid rgba(148,163,184,.2);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      gap: 1rem;
+    }
+
+    /* Brand */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .brand .logo {
+      width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #22c55e, #06b6d4);
+      display: inline-block;
+    }
+
+    /* Hamburger button */
+    .nav-toggle {
+      appearance: none;
+      border: 1px solid rgba(148,163,184,.3);
+      background: transparent;
+      color: var(--fg);
+      border-radius: 8px;
+      padding: .5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    /* Links area */
+    .nav-links {
+      display: none;             /* hidden by default on mobile */
+      flex-direction: column;
+      gap: .5rem;
+      width: 100%;
+    }
+    .nav-links a,
+    .nav-links button.link {
+      color: var(--fg);
+      text-decoration: none;
+      padding: .6rem .75rem;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
+    .nav-links a:hover,
+    .nav-links button.link:hover {
+      background: rgba(148,163,184,.12);
+    }
+    .nav-links .cta {
+      background: var(--accent);
+      color: #042410;
+      font-weight: 600;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 200px;
+      background: var(--bg);
+      border: 1px solid rgba(148,163,184,.25);
+      border-radius: 10px;
+      padding: .5rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+      z-index: 10;
+    }
+    .dropdown-menu a {
+      display: block;
+    }
+
+    /* Desktop layout */
+    @media (min-width: 768px) {
+      .nav-inner { padding: .75rem 1.25rem; }
+      .nav-toggle { display: none; }
+      .nav-links {
+        display: flex;           /* show on desktop */
+        flex-direction: row;
+        align-items: center;
+        gap: .25rem;
+        width: auto;
+      }
+      .nav-links .spacer { flex: 1; } /* pushes right-side items */
+      .dropdown:hover .dropdown-menu { display: block; }
+    }
+
+    /* Mobile expanded state */
+    .nav.open .nav-links { display: flex; }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>MySite</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span class="sr-only">Toggle navigation</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+
+        <div class="dropdown">
+          <button class="link" aria-haspopup="true" aria-expanded="false" aria-controls="productsMenu">Products ▾</button>
+          <div class="dropdown-menu" id="productsMenu" role="menu">
+            <a href="#pro" role="menuitem">Pro Suite</a>
+            <a href="#starter" role="menuitem">Starter</a>
+            <a href="#enterprise" role="menuitem">Enterprise</a>
+          </div>
+        </div>
+
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+
+        <span class="spacer"></span>
+
+        <a href="#signin">Sign in</a>
+        <a href="#get-started" class="cta">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Mobile toggle
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Dropdown toggle for keyboard/mobile
+    const dropdownButton = document.querySelector('.dropdown .link');
+    const dropdownMenu = document.getElementById('productsMenu');
+
+    dropdownButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const expanded = dropdownButton.getAttribute('aria-expanded') === 'true';
+      dropdownButton.setAttribute('aria-expanded', String(!expanded));
+      dropdownMenu.style.display = expanded ? 'none' : 'block';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && !dropdownButton.contains(e.target)) {
+        dropdownButton.setAttribute('aria-expanded', 'false');
+        dropdownMenu.style.display = 'none';
+      }
+    });
+
+    // Close mobile menu on link click
+    links.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>

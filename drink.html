@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Etmamachoch Hotel – Drinks Menu</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdf6ec;
+      margin: 20px;
+      color: #4b3f2f;
+    }
+    h1 {
+      text-align: center;
+      color: #8b4513;
+    }
+    .menu-section {
+      margin: 20px 0;
+      border: 1px solid #d2b48c;
+      border-radius: 8px;
+      padding: 15px;
+      background-color: #fffaf0;
+    }
+    .menu-section h2 {
+      margin-top: 0;
+      color: #a0522d;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #d2b48c;
+      display: flex;
+      justify-content: space-between;
+    }
+    .price {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Etmamachoch Hotel – Drink Menu</h1>
+
+  <div class="menu-section" id="cold">
+    <h2 onclick="toggleSection('coldList')">🥤 Cold Drinks</h2>
+    <ul id="coldList">
+      <li><span>Soft Drinks</span><span class="price">40 ETB</span></li>
+      <li><span>Energy Drinks</span><span class="price">120 ETB</span></li>
+      <li><span>Lemon & Mint</span><span class="price">90 ETB</span></li>
+      <li><span>Fresh Juice</span><span class="price">100–140 ETB</span></li>
+      <li><span>Milk Shakes</span><span class="price">120–180 ETB</span></li>
+    </ul>
+  </div>
+
+  <div class="menu-section" id="hot">
+    <h2 onclick="toggleSection('hotList')">☕ Hot Drinks</h2>
+    <ul id="hotList">
+      <li><span>Black Coffee</span><span class="price">80 ETB</span></li>
+      <li><span>Macchiato</span><span class="price">100 ETB</span></li>
+      <li><span>Tea</span><span class="price">70–100 ETB</span></li>
+      <li><span>Hot Chocolate</span><span class="price">120 ETB</span></li>
+    </ul>
+  </div>
+
+  <div class="menu-section" id="alcohol">
+    <h2 onclick="toggleSection('alcoholList')">🍷 Alcoholic Drinks</h2>
+    <ul id="alcoholList">
+      <li><span>Nazreth Wine</span><span class="price">120 ETB</span></li>
+      <li><span>Puebla Wine</span><span class="price">180 ETB</span></li>
+      <li><span>Walia Beer</span><span class="price">80 ETB</span></li>
+      <li><span>Glass of Wine</span><span class="price">80 ETB</span></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleSection(id) {
+      const section = document.getElementById(id);
+      section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
